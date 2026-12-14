@@ -1,0 +1,53 @@
+/* Graphique en barres horizontales : nom | barre | montant */
+.barre-ligne {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 4px;
+  border-radius: 6px;
+}
+
+.barre-ligne:hover {
+  background-color: var(--vz-light);
+}
+
+.barre-nom {
+  font-weight: 500;
+}
+
+.barre-piste {
+  height: 10px;
+}
+
+/* bout arrondi côté valeur, plat côté zéro */
+.barre {
+  height: 100%;
+  min-width: 2px;
+  background-color: var(--vz-primary);
+  border-radius: 0 4px 4px 0;
+}
+
+.barre-ligne:hover .barre {
+  filter: brightness(0.9);
+}
+
+.barre-valeur {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  min-width: 150px;
+}
+
+/* sur téléphone : le nom passe au-dessus de la barre */
+@media (max-width: 575px) {
+  .barre-ligne {
+    grid-template-columns: 1fr auto;
+  }
+  .barre-nom {
+    grid-column: 1 / -1;
+  }
+  .barre-valeur {
+    min-width: 0;
+  }
+}

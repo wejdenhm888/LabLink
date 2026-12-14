@@ -1,0 +1,56 @@
+<div class="app-menu navbar-menu">
+  <div class="navbar-brand-box">
+    <a routerLink="/dashboard" class="logo logo-light">
+      <span class="logo-sm">
+        <i class="ri-flask-line fs-22 text-white"></i>
+      </span>
+      <span class="logo-lg">
+        <span class="fs-20 fw-bold text-white"><i class="ri-flask-line me-1"></i>LabLink</span>
+      </span>
+    </a>
+  </div>
+
+  <div id="scrollbar">
+    <div class="container-fluid">
+      <ul class="navbar-nav" id="navbar-nav">
+        <li class="menu-title"><span>Menu</span></li>
+
+        <li class="nav-item">
+          <a class="nav-link menu-link" routerLink="/dashboard" routerLinkActive="active" (click)="fermerMenuMobile()">
+            <i class="ri-dashboard-2-line"></i> <span>Tableau de bord</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link menu-link" routerLink="/partenaires" routerLinkActive="active" (click)="fermerMenuMobile()">
+            <i class="ri-building-line"></i> <span>Partenaires</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link menu-link" routerLink="/projets" routerLinkActive="active" (click)="fermerMenuMobile()">
+            <i class="ri-file-list-3-line"></i> <span>Projets de recherche</span>
+          </a>
+        </li>
+
+        <!-- réservé à l'admin (BF12) -->
+        <ng-container *ngIf="authService.isAdmin()">
+          <li class="menu-title"><span>Administration</span></li>
+          <li class="nav-item">
+            <a class="nav-link menu-link" routerLink="/users" routerLinkActive="active" (click)="fermerMenuMobile()">
+              <i class="ri-team-line"></i> <span>Utilisateurs</span>
+            </a>
+          </li>
+        </ng-container>
+
+        <li class="menu-title"><span>Compte</span></li>
+        <li class="nav-item">
+          <a class="nav-link menu-link" routerLink="/profil" routerLinkActive="active" (click)="fermerMenuMobile()">
+            <i class="ri-user-line"></i> <span>Mon profil</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- fond gris derrière le menu sur mobile -->
+<div class="vertical-overlay" (click)="fermerMenuMobile()"></div>

@@ -1,0 +1,86 @@
+<div class="auth-page-wrapper pt-5">
+  <div class="auth-one-bg-position auth-one-bg">
+    <div class="bg-overlay"></div>
+  </div>
+
+  <div class="auth-page-content">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6 col-xl-5">
+
+          <div class="text-center mt-sm-5 mb-4 text-white-50">
+            <h2 class="text-white fw-bold"><i class="ri-flask-line me-1"></i>LabLink</h2>
+          </div>
+
+          <div class="card mt-4">
+            <div class="card-body p-4">
+
+              <div class="text-center mt-2">
+                <h5 class="text-primary">Créer un compte</h5>
+                <p class="text-muted">Vous serez inscrit en tant que collaborateur</p>
+              </div>
+
+              <div class="alert alert-danger" *ngIf="errorMessage">
+                <i class="ri-error-warning-line me-2"></i>{{ errorMessage }}
+              </div>
+
+              <form class="p-2 mt-4" #form="ngForm" (ngSubmit)="register()">
+                <div class="row">
+                  <div class="col-6 mb-3">
+                    <label class="form-label">Prénom <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" [(ngModel)]="user.prenom" name="prenom" required>
+                  </div>
+                  <div class="col-6 mb-3">
+                    <label class="form-label">Nom <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" [(ngModel)]="user.nom" name="nom" required>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Email <span class="text-danger">*</span></label>
+                  <input type="email" class="form-control" [(ngModel)]="user.email" name="email" required email
+                         #email="ngModel" placeholder="exemple@lablink.tn">
+                  <div class="text-danger fs-12 mt-1" *ngIf="email.invalid && email.touched">Email invalide</div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Téléphone <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" [(ngModel)]="user.tel" name="tel" required>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Mot de passe <span class="text-danger">*</span></label>
+                  <input type="password" class="form-control" [(ngModel)]="user.password" name="password"
+                         required minlength="6" #password="ngModel">
+                  <div class="text-danger fs-12 mt-1" *ngIf="password.invalid && password.touched">
+                    6 caractères minimum
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <button type="submit" class="btn btn-success w-100" [disabled]="loading || form.invalid">
+                    <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                    {{ loading ? 'Inscription en cours...' : "S'inscrire" }}
+                  </button>
+                  <!-- l'envoi de l'email à l'admin (BF3) prend plusieurs secondes -->
+                  <p *ngIf="loading" class="text-muted fs-12 text-center mt-2 mb-0">
+                    Cela peut prendre quelques secondes
+                  </p>
+                </div>
+
+                <div class="mt-4 text-center">
+                  <p class="mb-0">
+                    Déjà un compte ?
+                    <a routerLink="/login" class="fw-semibold text-primary">Se connecter</a>
+                  </p>
+                </div>
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

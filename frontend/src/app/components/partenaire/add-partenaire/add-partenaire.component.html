@@ -1,0 +1,58 @@
+<div class="row">
+  <div class="col-lg-8 mx-auto">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title mb-0">
+          <i class="ri-building-line me-2"></i>Ajouter un Partenaire
+        </h5>
+      </div>
+      <div class="card-body">
+
+        <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+        <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+        <!-- #form : permet de savoir si les champs obligatoires sont remplis -->
+        <form #form="ngForm" (ngSubmit)="savePartenaire()">
+
+          <div class="mb-3">
+            <label class="form-label">Nom <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" [(ngModel)]="partenaire.nom" name="nom" required
+                   placeholder="Nom du partenaire">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email <span class="text-danger">*</span></label>
+            <input type="email" class="form-control" [(ngModel)]="partenaire.email" name="email" required email
+                   placeholder="email@partenaire.tn">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Téléphone</label>
+            <input type="text" class="form-control" [(ngModel)]="partenaire.tel" name="tel"
+                   placeholder="7X XXX XXX">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Adresse</label>
+            <textarea class="form-control" [(ngModel)]="partenaire.adresse" name="adresse" rows="3"
+                      placeholder="Adresse complète"></textarea>
+          </div>
+
+          <p class="text-muted fs-12">Le logo pourra être ajouté par un administrateur en modifiant le partenaire.</p>
+
+          <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-success" [disabled]="loading || form.invalid">
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+              <i *ngIf="!loading" class="ri-check-line me-1"></i>
+              Enregistrer
+            </button>
+            <button type="button" class="btn btn-light" (click)="goBack()">
+              <i class="ri-arrow-left-line me-1"></i> Annuler
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
