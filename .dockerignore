@@ -1,0 +1,9 @@
+# ce qui ne doit jamais entrer dans l'image Docker
+secrets.properties
+.env
+uploads/
+target/
+bin/
+.settings/
+.classpath
+.project

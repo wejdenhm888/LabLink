@@ -1,0 +1,43 @@
+# Lance MySQL + le backend LabLink : docker compose up -d --build
+# Les valeurs ${...} viennent du fichier .env (copier .env.example en .env et le remplir)
+services:
+
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: lablink
+    volumes:
+      - mysql-data:/var/lib/mysql
+    # le backend attend que MySQL soit vraiment prêt avant de démarrer
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-8085}:8085"
+    # chaque variable remplace la ligne correspondante de application.properties
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/lablink?useUnicode=true&serverTimezone=UTC&createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      SPRING_MAIL_PASSWORD: ${MAIL_PASSWORD}
+      LABLINK_JWT_SECRET: ${JWT_SECRET}
+      LABLINK_CORS_ORIGINS: ${FRONT_URL}
+      SPRING_JPA_SHOW_SQL: "false"
+    # logos, photos et documents gardés même si le conteneur est recréé
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  mysql-data:
+  uploads:
