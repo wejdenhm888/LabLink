@@ -1,0 +1,138 @@
+<div class="row">
+  <div class="col-12">
+    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+      <h4 class="mb-sm-0">Tableau de bord</h4>
+    </div>
+  </div>
+</div>
+
+<div class="row mb-3">
+  <div class="col-12">
+    <h4 class="fs-16 mb-1">Bonjour {{ userService.moi()?.prenom }} !</h4>
+    <p class="text-muted mb-0">Voici l'activité du laboratoire.</p>
+  </div>
+</div>
+
+<div *ngIf="loading" class="text-center py-5">
+  <div class="spinner-border text-primary" role="status"></div>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+<ng-container *ngIf="!loading && !errorMessage">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card card-animate">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <div class="flex-grow-1">
+              <p class="text-uppercase fw-medium text-muted mb-0">Partenaires</p>
+              <h4 class="fs-22 fw-semibold mt-3 mb-2">{{ nbPartenaires }}</h4>
+              <a routerLink="/partenaires" class="text-decoration-underline">Voir la liste</a>
+            </div>
+            <div class="avatar-sm flex-shrink-0">
+              <span class="avatar-title bg-primary rounded fs-3">
+                <i class="ri-building-line"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card card-animate">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <div class="flex-grow-1">
+              <p class="text-uppercase fw-medium text-muted mb-0">Projets de recherche</p>
+              <h4 class="fs-22 fw-semibold mt-3 mb-2">{{ nbProjets }}</h4>
+              <a routerLink="/projets" class="text-decoration-underline">Voir la liste</a>
+            </div>
+            <div class="avatar-sm flex-shrink-0">
+              <span class="avatar-title bg-info rounded fs-3">
+                <i class="ri-file-list-3-line"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card card-animate">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <div class="flex-grow-1">
+              <p class="text-uppercase fw-medium text-muted mb-0">Financement total</p>
+              <h4 class="fs-22 fw-semibold mt-3 mb-2">{{ financementTotal | number:'1.0-0' }} DT</h4>
+              <span class="text-muted">tous projets confondus</span>
+            </div>
+            <div class="avatar-sm flex-shrink-0">
+              <span class="avatar-title bg-success rounded fs-3">
+                <i class="ri-money-dollar-circle-line"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h4 class="card-title mb-0">Financement par partenaire</h4>
+      <p class="text-muted mb-0 fs-12">Total des projets de chaque partenaire, en dinars</p>
+    </div>
+    <div class="card-body">
+      <p *ngIf="financementParPartenaire.length === 0" class="text-muted text-center mb-0">Aucun projet pour le moment</p>
+
+      <!-- une ligne par partenaire : nom, barre proportionnelle, montant -->
+      <div class="barre-ligne" *ngFor="let l of financementParPartenaire"
+           [title]="l.nom + ' : ' + (l.total | number:'1.0-0') + ' DT, ' + l.nbProjets + ' projet(s)'">
+        <div class="barre-nom text-truncate">{{ l.nom }}</div>
+        <div class="barre-piste">
+          <div class="barre" [style.width.%]="l.largeur"></div>
+        </div>
+        <div class="barre-valeur">
+          {{ l.total | number:'1.0-0' }} DT
+          <span class="text-muted fs-12">· {{ l.nbProjets }} projet{{ l.nbProjets > 1 ? 's' : '' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header d-flex align-items-center">
+      <h4 class="card-title mb-0 flex-grow-1">Derniers projets</h4>
+      <a routerLink="/projets/add" class="btn btn-sm btn-success">
+        <i class="ri-add-line align-middle me-1"></i>Nouveau projet
+      </a>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Projet</th>
+              <th>Partenaire</th>
+              <th>Financement</th>
+              <th>Durée</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of derniersProjets">
+              <td>{{ p.libelle }}</td>
+              <td>{{ p.partenaire?.nom }}</td>
+              <td>{{ p.financement | number:'1.0-0' }} DT</td>
+              <td>{{ p.duree }} mois</td>
+            </tr>
+            <tr *ngIf="derniersProjets.length === 0">
+              <td colspan="4" class="text-center text-muted py-3">Aucun projet pour le moment</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</ng-container>

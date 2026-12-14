@@ -1,0 +1,12 @@
+/*
+Template Name: Velzon - Admin & Dashboard Template
+Author: Themesbrand
+Website: https://themesbrand.com/
+Contact: support@themesbrand.com
+File: Custom Css File
+*/
+
+// LabLink : nom de l'utilisateur dans la barre du haut en noir plutôt qu'en gris
+.topbar-user .user-name-text {
+  color: $gray-900 !important;
+}

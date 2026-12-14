@@ -1,0 +1,77 @@
+<div class="row">
+  <div class="col-lg-8 mx-auto">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title mb-0">
+          <i class="ri-pencil-line me-2"></i>Modifier le Partenaire
+        </h5>
+      </div>
+      <div class="card-body">
+
+        <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+        <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+        <div *ngIf="!partenaire && !errorMessage" class="text-center py-4">
+          <div class="spinner-border text-primary" role="status"></div>
+        </div>
+
+        <ng-container *ngIf="partenaire">
+          <!-- Logo -->
+          <div class="d-flex align-items-center gap-3 mb-4 p-3 border rounded">
+            <img *ngIf="partenaire.logo" [src]="partenaireService.logoUrl(partenaire)" alt="logo"
+                 class="avatar-lg rounded object-fit-cover">
+            <div *ngIf="!partenaire.logo" class="avatar-lg">
+              <span class="avatar-title rounded bg-primary fs-2 text-uppercase">{{ partenaire.nom.charAt(0) }}</span>
+            </div>
+            <div>
+              <h6 class="mb-1">Logo du partenaire</h6>
+              <p class="text-muted fs-12 mb-2">PNG, JPG ou WEBP, 10 Mo maximum</p>
+              <input type="file" accept="image/png,image/jpeg,image/webp" hidden #logoInput
+                     (change)="changerLogo(logoInput)">
+              <button type="button" class="btn btn-sm btn-soft-primary" (click)="logoInput.click()"
+                      [disabled]="logoEnCours">
+                <span *ngIf="logoEnCours" class="spinner-border spinner-border-sm me-1"></span>
+                <i *ngIf="!logoEnCours" class="ri-image-add-line me-1"></i>
+                {{ partenaire.logo ? 'Changer le logo' : 'Ajouter un logo' }}
+              </button>
+            </div>
+          </div>
+
+          <form #form="ngForm" (ngSubmit)="updatePartenaire()">
+            <div class="mb-3">
+              <label class="form-label">Nom <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [(ngModel)]="partenaire.nom" name="nom" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" [(ngModel)]="partenaire.email" name="email" required email>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Téléphone</label>
+              <input type="text" class="form-control" [(ngModel)]="partenaire.tel" name="tel">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Adresse</label>
+              <textarea class="form-control" [(ngModel)]="partenaire.adresse" name="adresse" rows="3"></textarea>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+              <button type="submit" class="btn btn-success" [disabled]="loading || form.invalid">
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                <i *ngIf="!loading" class="ri-check-line me-1"></i>
+                Enregistrer
+              </button>
+              <button type="button" class="btn btn-light" (click)="goBack()">
+                <i class="ri-arrow-left-line me-1"></i> Annuler
+              </button>
+            </div>
+          </form>
+        </ng-container>
+
+      </div>
+    </div>
+  </div>
+</div>

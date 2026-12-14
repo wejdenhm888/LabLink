@@ -1,0 +1,86 @@
+<div class="row">
+  <div class="col-12">
+    <div class="page-title-box">
+      <h4 class="mb-sm-0">Mon profil</h4>
+    </div>
+  </div>
+</div>
+
+<div class="row" *ngIf="userService.moi() as moi">
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-body p-4 text-center">
+        <div class="position-relative d-inline-block mb-3">
+          <img [src]="userService.photoUrl(moi)" alt="photo"
+               class="rounded-circle avatar-xl img-thumbnail object-fit-cover">
+          <input type="file" accept="image/png,image/jpeg,image/webp" hidden #photoInput
+                 (change)="changerPhoto(photoInput)">
+          <button class="btn btn-sm btn-primary rounded-circle position-absolute bottom-0 end-0"
+                  (click)="photoInput.click()" [disabled]="envoiEnCours" title="Changer la photo">
+            <span *ngIf="envoiEnCours" class="spinner-border spinner-border-sm"></span>
+            <i *ngIf="!envoiEnCours" class="ri-camera-line"></i>
+          </button>
+        </div>
+        <h5 class="mb-1">{{ moi.prenom }} {{ moi.nom }}</h5>
+        <span class="badge" [class.bg-danger]="authService.isAdmin()" [class.bg-info]="!authService.isAdmin()">
+          {{ authService.getUserRole() }}
+        </span>
+        <p class="text-muted fs-12 mt-3 mb-0">PNG, JPG ou WEBP, 10 Mo maximum</p>
+      </div>
+    </div>
+    <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title mb-0">Informations</h5>
+      </div>
+      <div class="card-body">
+        <table class="table table-borderless mb-0">
+          <tbody>
+            <tr><th class="ps-0" style="width: 150px">Prénom</th><td class="text-muted">{{ moi.prenom }}</td></tr>
+            <tr><th class="ps-0">Nom</th><td class="text-muted">{{ moi.nom }}</td></tr>
+            <tr><th class="ps-0">Email</th><td class="text-muted">{{ moi.email }}</td></tr>
+            <tr><th class="ps-0">Téléphone</th><td class="text-muted">{{ moi.tel || '-' }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title mb-0">Changer le mot de passe</h5>
+      </div>
+      <div class="card-body">
+        <div *ngIf="mdpSucces" class="alert alert-success">{{ mdpSucces }}</div>
+        <div *ngIf="mdpErreur" class="alert alert-danger">{{ mdpErreur }}</div>
+
+        <form #mdpForm="ngForm" (ngSubmit)="changerMotDePasse(mdpForm)">
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Mot de passe actuel</label>
+              <input type="password" class="form-control" [(ngModel)]="motDePasse.ancien" name="ancien" required>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Nouveau mot de passe</label>
+              <input type="password" class="form-control" [(ngModel)]="motDePasse.nouveau" name="nouveau"
+                     required minlength="6" #nouveau="ngModel">
+              <div class="text-danger fs-12 mt-1" *ngIf="nouveau.invalid && nouveau.touched">6 caractères minimum</div>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Confirmer</label>
+              <input type="password" class="form-control" [(ngModel)]="motDePasse.confirmation" name="confirmation"
+                     required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" [disabled]="mdpEnCours || mdpForm.invalid">
+            <span *ngIf="mdpEnCours" class="spinner-border spinner-border-sm me-1"></span>
+            Enregistrer le mot de passe
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

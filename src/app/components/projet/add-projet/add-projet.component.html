@@ -1,0 +1,74 @@
+<div class="row">
+  <div class="col-lg-8 mx-auto">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title mb-0">
+          <i class="ri-file-add-line me-2"></i>Ajouter un Projet de Recherche
+        </h5>
+      </div>
+      <div class="card-body">
+
+        <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+        <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+        <form #form="ngForm" (ngSubmit)="saveProjet()">
+
+          <!-- RG3 : un projet est rattaché à un partenaire -->
+          <div class="mb-3">
+            <label class="form-label">Partenaire <span class="text-danger">*</span></label>
+            <select class="form-select" [(ngModel)]="partenaireId" name="partenaire" required>
+              <option [ngValue]="null" disabled>Choisir un partenaire</option>
+              <option *ngFor="let part of partenaires" [ngValue]="part.id">{{ part.nom }}</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Libellé <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" [(ngModel)]="projet.libelle" name="libelle" required
+                   placeholder="Titre du projet">
+          </div>
+
+          <!-- RG4 : financement >= 0 et durée >= 1 mois -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Financement (DT)</label>
+              <input type="number" class="form-control" [(ngModel)]="projet.financement" name="financement"
+                     min="0" #financement="ngModel">
+              <div class="text-danger fs-12 mt-1" *ngIf="financement.invalid">Le financement doit être positif ou nul</div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Durée (mois)</label>
+              <input type="number" class="form-control" [(ngModel)]="projet.duree" name="duree"
+                     min="1" #duree="ngModel">
+              <div class="text-danger fs-12 mt-1" *ngIf="duree.invalid">La durée doit être d'au moins 1 mois</div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" [(ngModel)]="projet.description" name="description" rows="3"></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Document (facultatif)</label>
+            <input type="file" class="form-control" accept=".pdf,.doc,.docx" #docInput
+                   (change)="choisirDocument(docInput)">
+            <p class="text-muted fs-12 mt-1 mb-0">Convention, rapport... PDF ou Word, 10 Mo maximum</p>
+          </div>
+
+          <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-success" [disabled]="loading || form.invalid">
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+              <i *ngIf="!loading" class="ri-check-line me-1"></i>
+              Enregistrer
+            </button>
+            <button type="button" class="btn btn-light" (click)="goBack()">
+              <i class="ri-arrow-left-line me-1"></i> Annuler
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
